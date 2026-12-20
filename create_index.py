@@ -14,7 +14,7 @@ if __name__ == "__main__":
     else:
         pc.create_index(
             name=index_name,
-            dimension=1536,  # the size of OpenAI's text-embedding-3-small vectors
+            dimension=768,  # the size of Ollama's text-embedding-3-small vectors
             metric="cosine",
             spec=ServerlessSpec(cloud="aws", region="us-east-1"),
         )
