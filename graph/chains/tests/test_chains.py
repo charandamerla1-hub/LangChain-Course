@@ -6,6 +6,7 @@ from graph.chains.tests.retrieval_grader import GradeDocuments,retriever_grader
 from ingestion import retriever
 from graph.chains.tests.generation import generation_chain
 from graph.chains.tests.hallucination_grader import GradeHallucinations, hallucination_grader
+from graph.chains.tests.router import question_router, RouteQuery
 
 def test_retrieval_grader_answer_yes() -> None:
     question = "agent memory"
@@ -48,6 +49,11 @@ def test_hallucination_grader_answer_yes() -> None:
 def test_hallucination_grader_answer_no() -> None:
     question = "agent memory"
     docs = retriever.invoke(question)
+    print("\n--- RETRIEVED DOCUMENTS ---")
+
+    for i, doc in enumerate(docs):
+       print(f"\nDocument {i + 1}:")
+       print(doc.page_content[:500])
 
     res: GradeHallucinations = hallucination_grader.invoke(
         {
@@ -56,3 +62,17 @@ def test_hallucination_grader_answer_no() -> None:
         }
     )
     assert not res.binary_score
+
+
+def test_router_to_vectorstore() -> None:
+    question = "agent memory"
+
+    res: RouteQuery = question_router.invoke({"question": question})
+    assert res.datasource == "vectorstore"
+
+
+def test_router_to_websearch() -> None:
+    question = "how to make chicken biryani"
+
+    res: RouteQuery = question_router.invoke({"question": question})
+    assert res.datasource == "websearch"

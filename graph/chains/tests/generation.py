@@ -2,7 +2,7 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_ollama import ChatOllama
 
-llm = ChatOllama(model="qwen3:1.7b")
+llm = ChatOllama(model="qwen3:4b")
 
 # Inline equivalent of hub.pull("rlm/rag-prompt") — the hub module was removed
 # from the langchain package, and pulling public prompts now requires a

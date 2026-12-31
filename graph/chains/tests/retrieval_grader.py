@@ -2,7 +2,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel , Field
 from langchain_ollama import ChatOllama
 
-llm = ChatOllama(model="qwen3:1.7b")
+llm = ChatOllama(model="qwen3:4b")
 
 class GradeDocuments(BaseModel):
     """Binary score for relevance check on retrieved documents."""

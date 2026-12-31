@@ -11,7 +11,7 @@ class GradeAnswer(BaseModel):
     )
 
 
-llm = ChatOllama(model="qwen3:1.7b")
+llm = ChatOllama(model="qwen3:4b")
 structured_llm_grader = llm.with_structured_output(GradeAnswer)
 
 system = """You are a grader assessing whether an answer addresses / resolves a question \n 
